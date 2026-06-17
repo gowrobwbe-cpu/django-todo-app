@@ -1,0 +1,43 @@
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+<h2>My Tasks</h2>
+<p><a href="{% url 'task_create' %}">+ Add New Task</a></p>
+
+{% if tasks %}
+<table border="1">
+    <thead>
+        <tr>
+            <th>Task</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for task in tasks %}
+        <tr>
+            <td>{{ task.title }}</td>
+            <td>{{ task.description }}</td>
+            <td>
+                {% if task.is_completed %}
+                <span>✅ Completed</span>
+                {% else %}
+                <span>⏳ Pending</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'task_toggle' task.pk %}">
+                    {% if task.is_completed %} Mark Pending {% else %} Mark Complete {% endif %}
+                </a> |
+                <a href="{% url 'task_update' task.pk %}">Edit</a> |
+                <a href="{% url 'task_delete' task.pk %}" style="color: #f87171;">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No tasks yet. <a href="{% url 'task_create' %}">Create your first task!</a></p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My ToDo</title>
+    <link rel="stylesheet" href="https://matcha.mizu.sh/matcha.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>My To-Do App</h1>
+    </header>
+
+    <main>
+        {% if messages %}
+        {% for message in messages %}
+        <p style="color: #4ade80;"><strong>{{ message }}</strong></p>
+        {% endfor %}
+        {% endif %}
+
+        {% block content %}
+
+        {% endblock %}
+    </main>
+
+</body>
+
+</html>
